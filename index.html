@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0b0906">
 <link rel="icon" href="calc.png">
 <link rel="apple-touch-icon" href="calc.png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -24,10 +24,10 @@
   <div class="card">
     <div class="app"><img src="calc.png" alt="工程數量計算機圖示">
       <div><h2>工程數量計算機<span class="tag free">免費</span></h2>
-        <div class="muted">在工地隨手算材料，不用再翻單價分析表</div></div></div>
+        <div class="muted">輸入面積或尺寸，馬上算出材料用量</div></div></div>
     <ul>
-      <li>輸入坪數或面積 → 自動算出水泥、砂、磁磚、油漆…用量</li>
-      <li>鋼筋、混凝土、模板、廢棄物／土方清運車次</li>
+      <li>輸入面積或尺寸 → 自動算出水泥、砂、磁磚、油漆…用量</li>
+      <li>鋼筋（網狀配筋）、混凝土叫料、廢棄物／土方清運車次</li>
       <li>磁磚可選縫寬、貼法（交丁、斜貼、人字貼），片數自動扣縫</li>
       <li>做成叫料清單，匯出 PDF／Excel 傳給廠商</li>
     </ul>
@@ -42,11 +42,21 @@
       <li>拍照、畫圈標出缺失，點選樓層、戶別、位置，不用打字</li>
       <li>一鍵產生「缺失改善通知單」PDF，直接分享到廠商的 LINE</li>
       <li>逾期、待改善、已結案一目了然，複查合格就結案</li>
-      <li>資料只存在你的手機（記得用內建的備份）</li>
+      <li>資料只存在你的手機，不用帳號</li>
     </ul>
+    <div class="warn">⚠ <b>沒有備份的話，刪掉程式（或清除瀏覽器資料、換手機）資料就會不見。</b>請常用 App 裡的「⚙ 設定 → 📦 備份」存一份檔案。</div>
     <a class="btn" href="https://sheng01161001-wq.github.io/Defect-Improvement-System/solo.html" target="_blank" rel="noopener">直接打開（免費，不用試用碼）</a>
     <div class="muted" style="margin-top:8px">🧪 公開測試版：免費開放到 <b>2027/2/28</b>，之後可能調整。結束後還能看資料、備份，只是不能開新的缺失。</div>
     <div class="muted" style="margin-top:4px">公司要多人一起用（雲端版、有帳號權限），歡迎在「意見回饋」留下聯絡方式洽詢。</div>
+  </div>
+
+  <div class="card" id="videos">
+    <h3>🎬 影片教學</h3>
+    <div class="vids">
+      <figure><video src="video/defect-demo.mp4" poster="video/defect-demo.jpg" controls playsinline preload="none"></video><figcaption>缺失改善系統：怎麼開單、傳 PDF、備份</figcaption></figure>
+      <figure><video src="video/add-to-home.mp4" poster="video/add-to-home.jpg" controls playsinline preload="none"></video><figcaption>怎麼放到手機桌面（蘋果、安卓）</figcaption></figure>
+      <figure><video src="video/calc-demo.mp4" poster="video/calc-demo.jpg" controls playsinline preload="none"></video><figcaption>工程數量計算機：30 秒示範</figcaption></figure>
+    </div>
   </div>
 
   <div class="card">
@@ -67,12 +77,13 @@
   <footer>
     <div>⚠ 防詐騙：我們不會打電話、不會跟你要密碼或匯款。</div>
     <div>計算結果是參考值，實際叫料請依現場和圖面確認。</div>
-    <div style="margin-top:6px">小棒槌 工地小幫手</div>
+    <div style="margin-top:6px">工地小幫手</div>
   </footer>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.background = '#2b8a3e'; e.style.display = 'block'; setTimeout(() => { e.style.display = 'none'; }, 2500); }
+let toastTimer;
+function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.background = '#2b8a3e'; e.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { e.style.display = 'none'; }, 2500); }
 async function share() {
   const url = location.href.split(/[?#]/)[0], text = '工地小幫手：工程數量計算機（免費）＋缺失改善系統（公開測試版，免費到 2/28），手機打開就能用';
   if (navigator.share) { try { await navigator.share({ title: '工地小幫手', text, url }); } catch (e) {} return; }
