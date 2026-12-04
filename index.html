@@ -12,11 +12,16 @@
 <link rel="icon" href="calc.png">
 <link rel="apple-touch-icon" href="calc.png">
 <link rel="stylesheet" href="style.css?v=2">
+<style>
+.brand { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.brand img { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 0 10px #e8c46a55); }
+@media (max-width: 420px) { .brand { gap: 8px; } .brand img { width: 60px; height: 60px; } }
+</style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>工地小幫手</h1>
+    <div class="brand"><img src="silas-s.png" alt=""><h1>工地小幫手</h1></div>
     <p class="sub">工地人自己寫的手機工具，打開網頁就能用</p>
     <div class="badges"><span>📱 手機、電腦都能用</span><span>🚫 不用下載 App</span><span>🔒 資料不上傳</span></div>
   </header>
