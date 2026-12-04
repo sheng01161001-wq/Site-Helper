@@ -48,3 +48,10 @@ textarea { min-height: 84px; resize: vertical; }
 .vids video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 12px; border: 1px solid var(--line); display: block; }
 .vids figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; text-align: center; }
 @media (max-width: 560px) { .vids { grid-template-columns: 1fr 1fr; } }
+/* 金色發光小圖示（漸層 #gold-g 定義在各頁 body 最上面） */
+.ic { font-style: normal; display: inline-flex; width: 1.15em; height: 1.15em; margin-right: .35em; vertical-align: -.2em; flex: none; filter: drop-shadow(0 0 4px #e8c46a99); }
+.ic svg { width: 100%; height: 100%; fill: none; stroke: url(#gold-g); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.badges .ic { width: 1.3em; height: 1.3em; }
+.warn .ic, .tabs button.on .ic { filter: none; }
+.warn .ic svg { stroke: #ff8f84; }
+.tabs button.on .ic svg { stroke: #1a1408; }

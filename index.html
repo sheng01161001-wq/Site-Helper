@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0b0906">
 <link rel="icon" href="calc.png">
 <link rel="apple-touch-icon" href="calc.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 .brand { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .brand img { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 0 10px #e8c46a55); }
@@ -19,11 +19,12 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold-g" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e8c46a"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs></svg>
 <div class="wrap">
   <header>
     <div class="brand"><img src="silas-s.png" alt=""><h1>工地小幫手</h1></div>
     <p class="sub">工地人自己寫的手機工具，打開網頁就能用</p>
-    <div class="badges"><span>📱 手機、電腦都能用</span><span>🚫 不用下載 App</span><span>🔒 資料不上傳</span></div>
+    <div class="badges"><span><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></i>手機、電腦都能用</span><span><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v7M9 11l3 3 3-3M5.6 5.6l12.8 12.8"/></svg></i>不用下載 App</span><span><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></i>資料不上傳</span></div>
   </header>
 
   <div class="card">
@@ -49,14 +50,14 @@
       <li>逾期、待改善、已結案一目了然，複查合格就結案</li>
       <li>資料只存在你的手機，不用帳號</li>
     </ul>
-    <div class="warn">⚠ <b>沒有備份的話，刪掉程式（或清除瀏覽器資料、換手機）資料就會不見。</b>請常用 App 裡的「⚙ 設定 → 📦 備份」存一份檔案。</div>
+    <div class="warn"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></i><b>沒有備份的話，刪掉程式（或清除瀏覽器資料、換手機）資料就會不見。</b>請常用 App 裡的「⚙ 設定 → 📦 備份」存一份檔案。</div>
     <a class="btn" href="https://sheng01161001-wq.github.io/Defect-Improvement-System/solo.html" target="_blank" rel="noopener">直接打開（免費，不用試用碼）</a>
-    <div class="muted" style="margin-top:8px">🧪 公開測試版：免費開放到 <b>2027/2/28</b>，之後可能調整。結束後還能看資料、備份，只是不能開新的缺失。</div>
+    <div class="muted" style="margin-top:8px"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5 19a1.4 1.4 0 0 0 1.2 2h11.6a1.4 1.4 0 0 0 1.2-2L14 9.5V3M7.5 15h9"/></svg></i>公開測試版：免費開放到 <b>2027/2/28</b>，之後可能調整。結束後還能看資料、備份，只是不能開新的缺失。</div>
     <div class="muted" style="margin-top:4px">公司要多人一起用（雲端版、有帳號權限），歡迎在「意見回饋」留下聯絡方式洽詢。</div>
   </div>
 
   <div class="card" id="videos">
-    <h3>🎬 影片教學</h3>
+    <h3><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></i>影片教學</h3>
     <div class="vids">
       <figure><video src="video/defect-demo.mp4" poster="video/defect-demo.jpg" controls playsinline preload="none"></video><figcaption>缺失改善系統：怎麼開單、傳 PDF、備份</figcaption></figure>
       <figure><video src="video/add-to-home.mp4" poster="video/add-to-home.jpg" controls playsinline preload="none"></video><figcaption>怎麼放到手機桌面（蘋果、安卓）</figcaption></figure>
@@ -65,13 +66,13 @@
   </div>
 
   <div class="card">
-    <h3>📲 怎麼放到手機桌面（像 App 一樣）</h3>
+    <h3><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 9v6M9 12h6"/></svg></i>怎麼放到手機桌面（像 App 一樣）</h3>
     <div><b>iPhone：</b>用 Safari 打開 → 按下面的「分享」⬆ → 「加入主畫面」</div>
     <div><b>Android：</b>用 Chrome 打開 → 右上角「⋮」→「加到主畫面」或「安裝應用程式」</div>
   </div>
 
   <div class="card">
-    <h3>💬 用了覺得怎樣？</h3>
+    <h3><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></i>用了覺得怎樣？</h3>
     <div class="muted">哪裡好用、哪裡卡住、想加什麼功能，1 分鐘告訴我們，會照大家的意見改。</div>
     <div class="row2">
       <a class="btn" href="feedback.html">填意見回饋</a>
@@ -80,7 +81,7 @@
   </div>
 
   <footer>
-    <div>⚠ 防詐騙：我們不會打電話、不會跟你要密碼或匯款。</div>
+    <div><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></i>防詐騙：我們不會打電話、不會跟你要密碼或匯款。</div>
     <div>計算結果是參考值，實際叫料請依現場和圖面確認。</div>
     <div style="margin-top:6px">工地小幫手</div>
   </footer>

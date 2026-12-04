@@ -6,12 +6,13 @@
 <title>意見回饋・申請試用｜工地小幫手</title>
 <meta name="theme-color" content="#0b0906">
 <link rel="icon" href="calc.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold-g" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e8c46a"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs></svg>
 <div class="wrap">
   <header style="padding-top:12px"><h1 style="font-size:28px">工地小幫手</h1></header>
-  <div class="tabs" id="tabs" style="display:none"><button id="t-fb" onclick="setTab('fb')">💬 意見回饋</button><button id="t-apply" onclick="setTab('apply')">🔑 申請試用碼</button></div>
+  <div class="tabs" id="tabs" style="display:none"><button id="t-fb" onclick="setTab('fb')"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></i>意見回饋</button><button id="t-apply" onclick="setTab('apply')"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M13.5 9.5l2 2"/></svg></i>申請試用碼</button></div>
   <div class="card" id="box"></div>
   <a class="btn ghost" href="./">← 回工地小幫手</a>
 </div>
@@ -39,12 +40,12 @@ function draw() {
   const b = $('box');
   if (sent) {
     b.innerHTML = tab === 'apply'
-      ? `<div class="ok"><b>✅ 收到了！</b><p>我們會用你留的 LINE／電話把試用碼傳給你。<br>拿到後打開缺失改善系統，輸入試用碼就能用 30 天。</p></div>`
-      : `<div class="ok"><b>🙏 謝謝你的意見！</b><p>我們會照大家的意見慢慢改。${T ? '<br><b style="color:var(--gold)">已經多送你 30 天試用</b>：回到缺失改善系統（關掉再打開）就會更新。' : ''}</p></div>`;
+      ? `<div class="ok"><b><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></i>收到了！</b><p>我們會用你留的 LINE／電話把試用碼傳給你。<br>拿到後打開缺失改善系統，輸入試用碼就能用 30 天。</p></div>`
+      : `<div class="ok"><b><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></i>謝謝你的意見！</b><p>我們會照大家的意見慢慢改。${T ? '<br><b style="color:var(--gold)">已經多送你 30 天試用</b>：回到缺失改善系統（關掉再打開）就會更新。' : ''}</p></div>`;
     return;
   }
   if (tab === 'apply') {
-    b.innerHTML = `<h3>🔑 申請缺失改善系統試用碼</h3>
+    b.innerHTML = `<h3><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M13.5 9.5l2 2"/></svg></i>申請缺失改善系統試用碼</h3>
       <div class="muted">免費試用 30 天（填意見回饋再送 30 天）。留個聯絡方式，我們把試用碼傳給你。</div>
       <label>怎麼稱呼你</label><input type="text" id="name" maxlength="30" value="${val('name')}" placeholder="例如：王主任">
       <label>LINE ID 或電話（必填）</label><input type="text" id="contact" maxlength="60" value="${val('contact')}" placeholder="用來傳試用碼給你">
@@ -53,11 +54,11 @@ function draw() {
       <button class="btn" id="go" onclick="send()">送出申請</button>`;
     return;
   }
-  b.innerHTML = `<h3>💬 意見回饋</h3>
+  b.innerHTML = `<h3><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></i>意見回饋</h3>
     <div class="muted">1 分鐘就好，寫一句也可以。${T ? '<b style="color:var(--gold)">填完再送你 30 天試用。</b>' : ''}</div>
     <label>你用的是</label>${pick('app', APPS)}
-    <label>👍 哪裡好用</label><textarea id="good" maxlength="1000" placeholder="例如：算磁磚片數很快">${val('good')}</textarea>
-    <label>🔧 哪裡卡住、希望改善或想加的功能</label><textarea id="bad" maxlength="1000" placeholder="例如：希望可以算防水材料">${val('bad')}</textarea>
+    <label><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5V20H4v-9.5zM7 10.5L11 3a2 2 0 0 1 2.6 2.4L12.8 9h5.7a2 2 0 0 1 2 2.4l-1.4 6.9A2 2 0 0 1 17.1 20H7"/></svg></i>哪裡好用</label><textarea id="good" maxlength="1000" placeholder="例如：算磁磚片數很快">${val('good')}</textarea>
+    <label><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5a5 5 0 0 0-4.6 7L3.8 17.1a1.9 1.9 0 0 0 2.7 2.7l6.6-6.6A5 5 0 0 0 20.3 9l-3 .9-2.3-2.3.9-3A5 5 0 0 0 15 3.5z"/></svg></i>哪裡卡住、希望改善或想加的功能</label><textarea id="bad" maxlength="1000" placeholder="例如：希望可以算防水材料">${val('bad')}</textarea>
     <label>會推薦給同事嗎？（0＝不會，10＝一定會）</label>${pick('score', [...Array(11)].map((_, i) => [i, i]), 'score')}
     <label>如果以後要收一點費用，你願意付嗎？</label>${pick('pay', PAYS)}
     ${f.pay && f.pay !== 'no' ? `<label>大概可以接受多少</label><input type="text" id="price" maxlength="30" value="${val('price')}" placeholder="例如：一個月 100 元">` : ''}
