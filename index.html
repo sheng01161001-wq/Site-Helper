@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>工地小幫手｜工程數量計算機＋缺失改善系統</title>
-<meta name="description" content="工地人自己寫的手機工具：工程數量計算機（免費）、缺失改善系統（免費試用 30 天）。不用下載、不用註冊。">
+<meta name="description" content="工地人自己寫的手機工具：工程數量計算機（免費）、缺失改善系統（公開測試版，免費到 2027/2/28）。不用下載、不用註冊。">
 <meta property="og:title" content="工地小幫手｜工程數量計算機＋缺失改善系統">
 <meta property="og:description" content="工地人自己寫的手機工具：算材料用量、拍照開缺失單傳 LINE 給廠商。不用下載、不用註冊。">
 <meta property="og:image" content="https://sheng01161001-wq.github.io/Site-Helper/calc.png">
@@ -36,7 +36,7 @@
 
   <div class="card">
     <div class="app"><img src="defect.png" alt="缺失改善系統圖示">
-      <div><h2>缺失改善系統<span class="tag trial">免費試用 30 天</span></h2>
+      <div><h2>缺失改善系統<span class="tag trial">公開測試版</span></h2>
         <div class="muted">巡檢拍照開單，PDF 通知單直接傳 LINE 給廠商</div></div></div>
     <ul>
       <li>拍照、畫圈標出缺失，點選樓層、戶別、位置，不用打字</li>
@@ -44,9 +44,9 @@
       <li>逾期、待改善、已結案一目了然，複查合格就結案</li>
       <li>資料只存在你的手機（記得用內建的備份）</li>
     </ul>
-    <a class="btn" href="feedback.html?tab=apply&app=defect">申請試用碼（免費）</a>
-    <a class="btn ghost" href="https://sheng01161001-wq.github.io/Defect-Improvement-System/solo.html" target="_blank" rel="noopener">已經有試用碼，直接打開</a>
-    <div class="muted" style="margin-top:8px">試用期間填個意見回饋，再送你 30 天。公司要多人一起用（雲端版、有帳號權限）也可以從「申請試用碼」留言洽詢。</div>
+    <a class="btn" href="https://sheng01161001-wq.github.io/Defect-Improvement-System/solo.html" target="_blank" rel="noopener">直接打開（免費，不用試用碼）</a>
+    <div class="muted" style="margin-top:8px">🧪 公開測試版：免費開放到 <b>2027/2/28</b>，之後可能調整。結束後還能看資料、備份，只是不能開新的缺失。</div>
+    <div class="muted" style="margin-top:4px">公司要多人一起用（雲端版、有帳號權限），歡迎在「意見回饋」留下聯絡方式洽詢。</div>
   </div>
 
   <div class="card">
@@ -74,7 +74,7 @@
 <script>
 function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.background = '#2b8a3e'; e.style.display = 'block'; setTimeout(() => { e.style.display = 'none'; }, 2500); }
 async function share() {
-  const url = location.href.split(/[?#]/)[0], text = '工地小幫手：工程數量計算機（免費）＋缺失改善系統（免費試用），手機打開就能用';
+  const url = location.href.split(/[?#]/)[0], text = '工地小幫手：工程數量計算機（免費）＋缺失改善系統（公開測試版，免費到 2/28），手機打開就能用';
   if (navigator.share) { try { await navigator.share({ title: '工地小幫手', text, url }); } catch (e) {} return; }
   try { await navigator.clipboard.writeText(text + '\n' + url); toast('網址已複製，貼到 LINE 給同事'); }
   catch (e) { prompt('複製這個網址傳給同事：', url); }

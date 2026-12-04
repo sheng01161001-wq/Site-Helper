@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
   <header style="padding-top:12px"><h1 style="font-size:28px">工地小幫手</h1></header>
-  <div class="tabs"><button id="t-fb" onclick="setTab('fb')">💬 意見回饋</button><button id="t-apply" onclick="setTab('apply')">🔑 申請試用碼</button></div>
+  <div class="tabs" id="tabs" style="display:none"><button id="t-fb" onclick="setTab('fb')">💬 意見回饋</button><button id="t-apply" onclick="setTab('apply')">🔑 申請試用碼</button></div>
   <div class="card" id="box"></div>
   <a class="btn ghost" href="./">← 回工地小幫手</a>
 </div>
@@ -83,6 +83,7 @@ async function send() {
     btn.disabled = false; btn.textContent = label;
   }
 }
+if (tab === 'apply') $('tabs').style.display = '';   // 公開測試版不用申請試用碼（舊連結 ?tab=apply 還能用）
 draw();
 </script>
 </body>
