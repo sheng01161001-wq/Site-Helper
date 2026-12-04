@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>意見回饋・申請試用｜工地小幫手</title>
+<meta name="theme-color" content="#0b0906">
+<link rel="icon" href="calc.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <header style="padding-top:12px"><h1 style="font-size:28px">工地小幫手</h1></header>
+  <div class="tabs"><button id="t-fb" onclick="setTab('fb')">💬 意見回饋</button><button id="t-apply" onclick="setTab('apply')">🔑 申請試用碼</button></div>
+  <div class="card" id="box"></div>
+  <a class="btn ghost" href="./">← 回工地小幫手</a>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// 送到缺失改善系統的後端（Google Apps Script），存在試算表「意見回饋」工作表
+const API = 'https://script.google.com/macros/s/AKfycbw6hJC78rNUJjAZUvaN8ylKUuTXpjKQ4LGHtv83mAXuLJWLil1WrXy1ZIkUci63kqAAIA/exec';
+const P = new URLSearchParams(location.search);
+const T = /^[0-9a-f]{64}$/.test(P.get('t') || '') ? P.get('t') : '';   // 從缺失改善單機版來的：試用碼的雜湊（填了送天數）
+const APPS = [['calc', '工程數量計算機'], ['defect', '缺失改善系統'], ['both', '兩個都有用']];
+const PAYS = [['yes', '願意'], ['maybe', '看價錢'], ['no', '不會']];
+const f = { app: ['calc', 'defect'].includes(P.get('app')) ? P.get('app') : '', score: '', pay: '' };
+let tab = P.get('tab') === 'apply' ? 'apply' : 'fb', sent = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => { e.style.display = 'none'; }, 3000); }
+const pick = (key, list, cls) => `<div class="pick ${cls || ''}">${list.map(([v, n]) => `<button type="button" class="${String(f[key]) === String(v) ? 'on' : ''}" onclick="setF('${key}','${v}')">${n}</button>`).join('')}</div>`;
+// 切換選項時先把打的字記下來，重畫才不會不見
+function keep() { ['name', 'contact', 'good', 'bad', 'price'].forEach(k => { if ($(k)) f[k] = $(k).value; }); }
+function setF(k, v) { keep(); f[k] = String(f[k]) === String(v) ? '' : v; draw(); }
+function setTab(t) { keep(); tab = t; sent = false; draw(); }
+const val = k => esc(f[k] || '');
+function draw() {
+  $('t-fb').className = tab === 'fb' ? 'on' : ''; $('t-apply').className = tab === 'apply' ? 'on' : '';
+  const b = $('box');
+  if (sent) {
+    b.innerHTML = tab === 'apply'
+      ? `<div class="ok"><b>✅ 收到了！</b><p>我們會用你留的 LINE／電話把試用碼傳給你。<br>拿到後打開缺失改善系統，輸入試用碼就能用 30 天。</p></div>`
+      : `<div class="ok"><b>🙏 謝謝你的意見！</b><p>我們會照大家的意見慢慢改。${T ? '<br><b style="color:var(--gold)">已經多送你 30 天試用</b>：回到缺失改善系統（關掉再打開）就會更新。' : ''}</p></div>`;
+    return;
+  }
+  if (tab === 'apply') {
+    b.innerHTML = `<h3>🔑 申請缺失改善系統試用碼</h3>
+      <div class="muted">免費試用 30 天（填意見回饋再送 30 天）。留個聯絡方式，我們把試用碼傳給你。</div>
+      <label>怎麼稱呼你</label><input type="text" id="name" maxlength="30" value="${val('name')}" placeholder="例如：王主任">
+      <label>LINE ID 或電話（必填）</label><input type="text" id="contact" maxlength="60" value="${val('contact')}" placeholder="用來傳試用碼給你">
+      <label>想問的、或公司要多人用（選填）</label><textarea id="good" maxlength="1000" placeholder="例如：公司 5 個工地主任想一起用">${val('good')}</textarea>
+      <div class="muted" style="margin-top:8px">只用來傳試用碼、回覆你，不會給別人。</div>
+      <button class="btn" id="go" onclick="send()">送出申請</button>`;
+    return;
+  }
+  b.innerHTML = `<h3>💬 意見回饋</h3>
+    <div class="muted">1 分鐘就好，寫一句也可以。${T ? '<b style="color:var(--gold)">填完再送你 30 天試用。</b>' : ''}</div>
+    <label>你用的是</label>${pick('app', APPS)}
+    <label>👍 哪裡好用</label><textarea id="good" maxlength="1000" placeholder="例如：算磁磚片數很快">${val('good')}</textarea>
+    <label>🔧 哪裡卡住、希望改善或想加的功能</label><textarea id="bad" maxlength="1000" placeholder="例如：希望可以算防水材料">${val('bad')}</textarea>
+    <label>會推薦給同事嗎？（0＝不會，10＝一定會）</label>${pick('score', [...Array(11)].map((_, i) => [i, i]), 'score')}
+    <label>如果以後要收一點費用，你願意付嗎？</label>${pick('pay', PAYS)}
+    ${f.pay && f.pay !== 'no' ? `<label>大概可以接受多少</label><input type="text" id="price" maxlength="30" value="${val('price')}" placeholder="例如：一個月 100 元">` : ''}
+    <label>怎麼稱呼你（選填）</label><input type="text" id="name" maxlength="30" value="${val('name')}">
+    <label>LINE ID 或電話（選填，想要我們回覆你再填）</label><input type="text" id="contact" maxlength="60" value="${val('contact')}">
+    <button class="btn" id="go" onclick="send()">送出</button>`;
+}
+async function send() {
+  keep();
+  const q = { action: 'feedback', kind: tab, app: tab === 'apply' ? 'defect' : f.app, name: f.name, contact: f.contact, good: f.good };
+  if (tab === 'fb') {
+    Object.assign(q, { bad: f.bad, score: f.score === '' ? '' : Number(f.score), pay: f.pay, price: f.pay && f.pay !== 'no' ? f.price : '' });
+    if (T) q.h = T;
+    if (!String(f.good || '').trim() && !String(f.bad || '').trim()) return toast('請至少寫一句好用的地方或希望改善的地方');
+  } else if (!String(f.contact || '').trim()) return toast('請留 LINE ID 或電話，才能把試用碼傳給你');
+  const btn = $('go'), label = btn.textContent; btn.disabled = true; btn.textContent = '送出中…';
+  try {
+    const r = await (await fetch(API, { method: 'POST', body: JSON.stringify(q) })).json();
+    if (!r.ok) throw new Error(r.err || '沒送成功');
+    sent = true; draw(); scrollTo(0, 0);
+  } catch (e) {
+    toast(e.message && !/fetch|network/i.test(e.message) ? e.message : '沒送成功，請檢查網路再按一次');
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+draw();
+</script>
+</body>
+</html>

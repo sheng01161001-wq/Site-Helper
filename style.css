@@ -1,0 +1,44 @@
+/* 工地小幫手：黑金樣式（跟兩個 App 的圖示配） */
+:root { --gold: #e8c46a; --gold2: #b8862b; --ink: #f4efe4; --muted: #b9ad94; --card: #17130d; --line: #4a3c22; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse at 50% -10%, #3a2c12 0%, #0b0906 55%) fixed, #0b0906; line-height: 1.6; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+header { text-align: center; padding: 26px 0 8px; }
+h1 { margin: 0; font-size: 34px; letter-spacing: 4px; background: linear-gradient(180deg, #fff3c4, var(--gold) 45%, var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
+.badges span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 14px; color: var(--gold); background: #1d170d; }
+.card { background: linear-gradient(180deg, #1d1810, var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 16px 0;
+  box-shadow: 0 0 0 1px #00000060, 0 8px 24px #0008, inset 0 1px 0 #e8c46a22; }
+.app { display: flex; gap: 14px; align-items: flex-start; }
+.app img { width: 84px; height: 84px; border-radius: 18px; flex: none; border: 1px solid var(--line); }
+.app h2 { margin: 0; font-size: 22px; color: #fff3c4; }
+.tag { display: inline-block; font-size: 13px; border-radius: 6px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; font-weight: bold; }
+.free { background: #2b8a3e; color: #fff; }
+.trial { background: var(--gold); color: #1a1408; }
+ul { margin: 8px 0 0; padding-left: 20px; }
+li { margin: 2px 0; }
+.btn { display: block; width: 100%; text-align: center; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-size: 17px; font-weight: bold;
+  padding: 12px; border-radius: 12px; margin-top: 10px; color: #1a1408; background: linear-gradient(180deg, #fff0b8, var(--gold) 40%, var(--gold2)); }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold2); }
+.btn:disabled { opacity: .5; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+h3 { margin: 0 0 6px; color: var(--gold); }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
+/* 表單 */
+label { display: block; margin: 14px 0 4px; font-weight: bold; }
+input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: #0f0c08; color: var(--ink); }
+textarea { min-height: 84px; resize: vertical; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick button { font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: #0f0c08; color: var(--ink); cursor: pointer; }
+.pick button.on { background: linear-gradient(180deg, #fff0b8, var(--gold) 40%, var(--gold2)); color: #1a1408; border-color: var(--gold); font-weight: bold; }
+.score button { width: 40px; padding: 8px 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 4px; }
+.tabs button { flex: 1; font: inherit; font-size: 17px; font-weight: bold; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #0f0c08; color: var(--muted); cursor: pointer; }
+.tabs button.on { color: #1a1408; background: linear-gradient(180deg, #fff0b8, var(--gold) 40%, var(--gold2)); border-color: var(--gold); }
+.ok { text-align: center; padding: 20px 6px; }
+.ok b { font-size: 22px; color: #fff3c4; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #c92a2a; color: #fff; padding: 10px 16px; border-radius: 10px; display: none; max-width: 90vw; }
+@media (max-width: 420px) { h1 { font-size: 28px; } .app img { width: 68px; height: 68px; } .row2 { grid-template-columns: 1fr; } }

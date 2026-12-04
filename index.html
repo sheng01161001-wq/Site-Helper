@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>工地小幫手｜工程數量計算機＋缺失改善系統</title>
+<meta name="description" content="工地人自己寫的手機工具：工程數量計算機（免費）、缺失改善系統（免費試用 30 天）。不用下載、不用註冊。">
+<meta property="og:title" content="工地小幫手｜工程數量計算機＋缺失改善系統">
+<meta property="og:description" content="工地人自己寫的手機工具：算材料用量、拍照開缺失單傳 LINE 給廠商。不用下載、不用註冊。">
+<meta property="og:image" content="https://sheng01161001-wq.github.io/Site-Helper/calc.png">
+<meta name="theme-color" content="#0b0906">
+<link rel="icon" href="calc.png">
+<link rel="apple-touch-icon" href="calc.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>工地小幫手</h1>
+    <p class="sub">工地人自己寫的手機工具，打開網頁就能用</p>
+    <div class="badges"><span>📱 手機、電腦都能用</span><span>🚫 不用下載 App</span><span>🔒 資料不上傳</span></div>
+  </header>
+
+  <div class="card">
+    <div class="app"><img src="calc.png" alt="工程數量計算機圖示">
+      <div><h2>工程數量計算機<span class="tag free">免費</span></h2>
+        <div class="muted">在工地隨手算材料，不用再翻單價分析表</div></div></div>
+    <ul>
+      <li>輸入坪數或面積 → 自動算出水泥、砂、磁磚、油漆…用量</li>
+      <li>鋼筋、混凝土、模板、廢棄物／土方清運車次</li>
+      <li>磁磚可選縫寬、貼法（交丁、斜貼、人字貼），片數自動扣縫</li>
+      <li>做成叫料清單，匯出 PDF／Excel 傳給廠商</li>
+    </ul>
+    <a class="btn" href="https://sheng01161001-wq.github.io/Engineering-Quantity-Calculator/" target="_blank" rel="noopener">打開計算機（免費）</a>
+  </div>
+
+  <div class="card">
+    <div class="app"><img src="defect.png" alt="缺失改善系統圖示">
+      <div><h2>缺失改善系統<span class="tag trial">免費試用 30 天</span></h2>
+        <div class="muted">巡檢拍照開單，PDF 通知單直接傳 LINE 給廠商</div></div></div>
+    <ul>
+      <li>拍照、畫圈標出缺失，點選樓層、戶別、位置，不用打字</li>
+      <li>一鍵產生「缺失改善通知單」PDF，直接分享到廠商的 LINE</li>
+      <li>逾期、待改善、已結案一目了然，複查合格就結案</li>
+      <li>資料只存在你的手機（記得用內建的備份）</li>
+    </ul>
+    <a class="btn" href="feedback.html?tab=apply&app=defect">申請試用碼（免費）</a>
+    <a class="btn ghost" href="https://sheng01161001-wq.github.io/Defect-Improvement-System/solo.html" target="_blank" rel="noopener">已經有試用碼，直接打開</a>
+    <div class="muted" style="margin-top:8px">試用期間填個意見回饋，再送你 30 天。公司要多人一起用（雲端版、有帳號權限）也可以從「申請試用碼」留言洽詢。</div>
+  </div>
+
+  <div class="card">
+    <h3>📲 怎麼放到手機桌面（像 App 一樣）</h3>
+    <div><b>iPhone：</b>用 Safari 打開 → 按下面的「分享」⬆ → 「加入主畫面」</div>
+    <div><b>Android：</b>用 Chrome 打開 → 右上角「⋮」→「加到主畫面」或「安裝應用程式」</div>
+  </div>
+
+  <div class="card">
+    <h3>💬 用了覺得怎樣？</h3>
+    <div class="muted">哪裡好用、哪裡卡住、想加什麼功能，1 分鐘告訴我們，會照大家的意見改。</div>
+    <div class="row2">
+      <a class="btn" href="feedback.html">填意見回饋</a>
+      <button class="btn ghost" onclick="share()">分享給同事</button>
+    </div>
+  </div>
+
+  <footer>
+    <div>⚠ 防詐騙：我們不會打電話、不會跟你要密碼或匯款。</div>
+    <div>計算結果是參考值，實際叫料請依現場和圖面確認。</div>
+    <div style="margin-top:6px">小棒槌 工地小幫手</div>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.background = '#2b8a3e'; e.style.display = 'block'; setTimeout(() => { e.style.display = 'none'; }, 2500); }
+async function share() {
+  const url = location.href.split(/[?#]/)[0], text = '工地小幫手：工程數量計算機（免費）＋缺失改善系統（免費試用），手機打開就能用';
+  if (navigator.share) { try { await navigator.share({ title: '工地小幫手', text, url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('網址已複製，貼到 LINE 給同事'); }
+  catch (e) { prompt('複製這個網址傳給同事：', url); }
+}
+</script>
+</body>
+</html>
