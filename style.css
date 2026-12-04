@@ -55,3 +55,5 @@ textarea { min-height: 84px; resize: vertical; }
 .warn .ic, .tabs button.on .ic { filter: none; }
 .warn .ic svg { stroke: #ff8f84; }
 .tabs button.on .ic svg { stroke: #1a1408; }
+/* App 圖示金色發光框 */
+.app img { border-color: var(--gold2); box-shadow: 0 0 0 1px #e8c46a33, 0 0 16px #e8c46a55, 0 0 4px #e8c46a88; }
